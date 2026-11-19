@@ -5,7 +5,7 @@
 #
 #   pwsh scripts/start-campaign.ps1                    start the run in Claude Code (the latest Opus)
 #   pwsh scripts/start-campaign.ps1 -Runner agy        start it in Antigravity on Gemini 4 Neon (medium effort)
-#   pwsh scripts/start-campaign.ps1 -InstallShortcut   put "GluonStack Claude campaign" and "GluonStack Carbon campaign"
+#   pwsh scripts/start-campaign.ps1 -InstallShortcut   put "GluonStack Claude campaign" and "GluonStack Gemini campaign"
 #                                                      on the desktop, each running the line above for its runner
 #   pwsh scripts/start-campaign.ps1 -DryRun            print what would run or be written, and change nothing
 #   pwsh scripts/start-campaign.ps1 -Model sonnet      start on another model
@@ -62,7 +62,7 @@ if (-not $GuardFile) { $GuardFile = Join-Path $repo 'build\claude-campaign-guard
 $shortcuts = @(
   @{ Runner = 'claude'; Name = 'GluonStack Claude campaign'; Icon = 'gluonstack-campaign-claude.ico'
      Description = 'Start the GluonStack campaign in Claude Code (the latest Opus)' },
-  @{ Runner = 'agy'; Name = 'GluonStack Carbon campaign'; Icon = 'gluonstack-campaign-carbon.ico'
+  @{ Runner = 'agy'; Name = 'GluonStack Gemini campaign'; Icon = 'gluonstack-campaign-carbon.ico'
      Description = 'Start the GluonStack campaign in Google Antigravity on Gemini 4 Neon (medium effort)' }
 )
 $title = ($shortcuts | Where-Object { $_.Runner -eq $Runner }).Name
