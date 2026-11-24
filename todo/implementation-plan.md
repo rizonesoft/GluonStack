@@ -63,7 +63,7 @@ Sections: 26 | Checklist items: 120
 
 ### Phase 2: Design system
 
-Sections: 16 | Checklist items: 82
+Sections: 17 | Checklist items: 86
 
 | Status | Reference  | Deliverable                                                    | Needs           | Items |
 | ------ | ---------- | -------------------------------------------------------------- | --------------- | ----- |
@@ -80,6 +80,7 @@ Sections: 16 | Checklist items: 82
 | [ ]    | D02 T02 §8 | Accessibility pass over the shell                              | display-session | 5     |
 | [ ]    | D02 T02 §9 | Old views and the coming-soon placeholder removed              | none            | 4     |
 | [ ]    | D02 T01 §4 | Tokens and styles merged; MaterialDesign removed               | none            | 5     |
+| [ ]    | D02 T01 §5 | Rendered check command for the built control panel             | windows-host    | 4     |
 | [ ]    | D02 T03 §1 | Landing page                                                   | none            | 5     |
 | [ ]    | D02 T03 §2 | Read-only web control panel                                    | none            | 5     |
 | [ ]    | D02 T03 §3 | Narrow widths                                                  | none            | 4     |
@@ -159,6 +160,6 @@ Sections: 2 | Checklist items: 6
 | [ ]    | D06 T02 §3 | Repository folder and GitHub repository renamed | operator | 3     |
 | [ ]    | D06 T02 §4 | First release published and installer signed    | operator | 3     |
 
-Progress: 0/97 verified sections, 1 ready to run now.
+Progress: 0/98 verified sections, 1 ready to run now.
 
-Checklist: 0/470 items completed (includes Commit items).
+Checklist: 0/474 items completed (includes Commit items).

@@ -63,3 +63,5 @@ The owner's standing directive, binding on every agent and every run in this rep
 ## TODO workflow
 
 Plan and build through the TODO system: [docs/todo-workflow.md](./docs/todo-workflow.md).
+
+- **Design contract rule:** always read `.agents/rules/design-contract.md` (mirrored at `.claude/rules/design-contract.md`) before UI edits, and run `python scripts/design-lint.py` before committing.

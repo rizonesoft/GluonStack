@@ -35,6 +35,7 @@ depends_on: ["quality-gates"]
 | 2 | §2 | Base control styles from the tokens | §1 | [ ] |
 | 3 | §3 | Composite styles: fact card, log well, table, dialog | §2 | [ ] |
 | 4 | §4 | Tokens and styles merged; MaterialDesign removed | T02 §9 | [ ] |
+| 5 | §5 | Rendered check command for the built control panel | §4 | [ ] |
 
 ## 1. Design lint and generated-file checks in the gate
 
@@ -139,6 +140,27 @@ The switch. `App.xaml` merges the tokens and the new styles, and the old theme p
 - [ ] Commit: `design: tokens merged, MaterialDesign removed`
 
 **Test checkpoint:** `python scripts/design-lint.py` exits 0 and `git grep -c -i materialdesign -- gluon-control Directory.Packages.props` prints nothing.
+## 5. Rendered check command for the built control panel
+
+No command currently renders the built WPF control panel surfaces off-screen to PNG for visual design checks. This section adds a repeatable built-app render command so every surface section verifies real rendered views against `docs/design/SPEC.md`.
+
+**Phase:** 2
+**Needs:** windows-host
+**Surface:** no
+
+**Build order:**
+
+1. Add `scripts/render-control-panel.ps1` backed by an off-screen WPF render test category that draws main shell views in dark theme to `build/renders/`. Done when: `pwsh scripts/render-control-panel.ps1` exits 0 and writes non-empty PNGs under `build/renders/`.
+2. Fail when any registered view throws or produces an empty image. Done when: a negative test with a broken view exits non-zero.
+3. Update `.agents/rules/design-contract.md` and `.claude/rules/design-contract.md` to cite `pwsh scripts/render-control-panel.ps1`. Done when: both files are byte-equal and under 40 lines.
+
+- [ ] Add `scripts/render-control-panel.ps1` and off-screen WPF render tests drawing built control panel views to `build/renders/`. Done when: `pwsh scripts/render-control-panel.ps1` exits 0 and writes PNGs under `build/renders/`. Cheaper substitute: capturing `docs/design/reference/*.dc.html` mockups instead of the built WPF app.
+- [ ] Verify the render command fails cleanly when a view fails to render or outputs zero bytes. Done when: a negative test exits non-zero.
+- [ ] Update `.agents/rules/design-contract.md` and `.claude/rules/design-contract.md` Rendered check section to cite `pwsh scripts/render-control-panel.ps1`. Done when: both files are byte-equal and under 40 lines.
+- [ ] Commit: `design: rendered check command for built control panel (D02 T01 §5)`
+
+**Test checkpoint:** `pwsh scripts/render-control-panel.ps1` exits 0 with built-app PNGs under `build/renders/`, and exits non-zero when a registered view throws.
+
 ## Verification
 
 - `pwsh scripts/check-all.ps1` exits 0 with the `tokens`, `assets` and `design` checks in it and no baseline.
