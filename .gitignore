@@ -221,3 +221,5 @@ desktop.ini
 # =====================================
 /build/
 __pycache__/
+
+.private/
